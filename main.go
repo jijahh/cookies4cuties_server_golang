@@ -4,6 +4,7 @@ import (
 	"log"
 	"os"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"github.com/jijahh/cookies4cuties_server_golang/internal/config"
 	"github.com/jijahh/cookies4cuties_server_golang/internal/database"
@@ -17,6 +18,7 @@ func main() {
 		cfg.SUPABASE_KEY,
 	)
 	router := gin.Default()
+	router.Use(cors.Default())
 	routes.SetupRoutes(router, client, cfg)
 	if os.Getenv("VERCEL") != "" {
 		gin.SetMode(gin.ReleaseMode)
